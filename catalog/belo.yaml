@@ -4,7 +4,7 @@
 name: belo
 title: Belo AI
 repo: https://github.com/belo-ai-app/belo-hermes
-sha: 0000000000000000000000000000000000000000
+sha: "0000000000000000000000000000000000000000"
 description: >-
   Data analysis you can verify in Telegram, WhatsApp, and the Hermes CLI:
   query Belo Lake (FRED, Eurostat, OECD, ECB, BIS, World Bank, Google Data
