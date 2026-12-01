@@ -1,0 +1,32 @@
+name: Validate Hermes Plugin
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run plugin unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Verify manifest and skill frontmatter
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          for rel in ["plugin.yaml", "__init__.py", "skills/belo/SKILL.md", "README.md", "docs/media/banner.png"]:
+              assert Path(rel).is_file(), f"missing {rel}"
+          skill = Path("skills/belo/SKILL.md").read_text(encoding="utf-8")
+          assert skill.startswith("---\nname: belo\n"), "invalid SKILL.md frontmatter"
+          print("Hermes plugin structure OK")
+          PY

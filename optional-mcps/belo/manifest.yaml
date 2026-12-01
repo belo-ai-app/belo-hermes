@@ -1,0 +1,71 @@
+# Proposed entry for NousResearch/hermes-agent/optional-mcps/belo/manifest.yaml.
+manifest_version: 1
+
+name: belo
+connector_slug: belo
+description: >-
+  Data analysis you can verify. Query Belo Lake (FRED, Eurostat, OECD, ECB,
+  BIS, World Bank, Google Data Commons, IBGE, BCB) or your own databases with
+  SQL, R, or Python. Receive phone-sized chart, table, and app images with a
+  short link and pocket A5 methodology PDFs in Telegram or WhatsApp.
+source: https://belo.ai/connectors
+
+transport:
+  type: http
+  url: https://belo.ai/mcp
+
+auth:
+  type: oauth
+  scopes:
+    - mcp:read
+    - mcp:write
+
+# Curated default: the 14 core tools for public/connected data analysis,
+# saving charts/tables/apps, Playbook drafting, and chat delivery.
+# All remaining Belo tools stay available via `hermes mcp configure belo`.
+tools:
+  default_enabled:
+    - beloStartSession
+    - beloLoadSkill
+    - beloListDataSources
+    - beloDataBrowse
+    - beloInspectDataSourceSchema
+    - beloQueryData
+    - beloRunCode
+    - beloVegaLite
+    - beloRunAiTable
+    - beloCreateApp
+    - beloGetMethodology
+    - beloListLibrary
+    - beloCreatePlaybook
+    - beloDeliver
+
+suggest:
+  keywords:
+    - belo
+    - belo ai
+    - belo lake
+    - official statistics
+    - methodology pdf
+    - fred
+    - eurostat
+    - oecd
+    - world bank
+    - data commons
+    - bcb
+    - ibge
+  hosts:
+    - belo.ai
+
+post_install: |
+  Authorize Belo when Hermes prompts for OAuth, or run `hermes mcp login belo`.
+  On a headless host, open the OAuth link on another device and paste the final
+  redirect URL back into the terminal when prompted. For bearer authentication,
+  create a time-limited Belo API key with mcp:read and mcp:write, store it as
+  BELO_API_KEY in the Hermes profile's .env, and replace the server's auth: oauth
+  setting with headers: {Authorization: "Bearer ${BELO_API_KEY}"}. An API key
+  runs analysis and delivery. Listing, selecting, and adding connections or
+  Secrets from chat needs the OAuth sign-in.
+  Install the companion plugin or Skill for chat attachments:
+    hermes plugins install belo
+    hermes skills install https://belo.ai/.well-known/skills/belo/SKILL.md

@@ -1,0 +1,23 @@
+name: belo
+version: "1.0.0"
+manifest_version: 2
+requires_hermes: ">=0.21.0"
+description: >-
+  Data analysis you can verify: query Belo Lake (FRED, Eurostat, OECD, ECB,
+  BIS, World Bank, Google Data Commons, IBGE, BCB) or your own databases with
+  SQL, R, or Python, and receive phone-ready charts and pocket A5 methodology
+  PDFs in Telegram and WhatsApp.
+author: Belo AI
+license: MIT
+homepage: https://belo.ai/connectors
+tags:
+  - data-analytics
+  - charts
+  - sql
+  - official-statistics
+  - telegram
+  - whatsapp
+  - mcp
+provides_tools: []
+provides_hooks: []
+requires_env: []
