@@ -20,10 +20,9 @@ _SETUP_TEXT = """Belo AI for Hermes Agent
 Data analysis you can verify — powered by Belo Lake and your connected sources.
 
 1. Connect the hosted Belo MCP server (OAuth 2.1 + PKCE):
-   hermes mcp install belo
-   hermes mcp login belo
+   hermes mcp add belo --url https://belo.ai/mcp --auth oauth
 
-   Before the catalog entry ships in your Hermes version, add to config.yaml:
+   Or add to config.yaml and sign in with `hermes mcp login belo`:
      mcp_servers:
        belo:
          url: https://belo.ai/mcp

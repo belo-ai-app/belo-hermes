@@ -35,11 +35,10 @@ Compare inflation across countries, track labor markets, map regional indicators
 2. Connect Belo's hosted Streamable HTTP MCP server (`https://belo.ai/mcp`) with OAuth 2.1 + PKCE:
 
    ```bash
-   hermes mcp install belo
-   hermes mcp login belo
+   hermes mcp add belo --url https://belo.ai/mcp --auth oauth
    ```
 
-   Before the MCP catalog entry ships in your Hermes version, add this block to `~/.hermes/config.yaml` (or your profile's `config.yaml`) and run `hermes mcp login belo`:
+   Or add this block to `~/.hermes/config.yaml` (or your profile's `config.yaml`) and run `hermes mcp login belo`:
 
    ```yaml
    mcp_servers:
@@ -85,7 +84,7 @@ Paste any of these into Telegram, WhatsApp, or the Hermes CLI with zero database
 
 | Multi-chart analytical app card |
 |---|
-| ![Sales dashboard app card](docs/media/screenshot-app-card.png) |
+| ![Belo Lake analytical app card](docs/media/screenshot-app-card.png) |
 
 ## Commands
 

@@ -68,7 +68,7 @@ class TestBeloHermesPlugin(unittest.TestCase):
         handler = ctx.commands["belo"]["handler"]
 
         setup = handler("")
-        self.assertIn("hermes mcp install belo", setup)
+        self.assertIn("hermes mcp add belo --url https://belo.ai/mcp --auth oauth", setup)
         self.assertIn("https://belo.ai/mcp", setup)
 
         prompts = handler("prompts")
