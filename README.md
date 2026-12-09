@@ -32,10 +32,11 @@ Compare inflation across countries, track labor markets, map regional indicators
    hermes plugins enable belo
    ```
 
-2. Connect Belo's hosted Streamable HTTP MCP server (`https://belo.ai/mcp`) with OAuth 2.1 + PKCE:
+2. Connect Belo's hosted Streamable HTTP MCP server (`https://belo.ai/mcp`) with OAuth 2.1 + PKCE, then set `trust: untrusted` under `mcp_servers.belo` (`hermes mcp add` has no trust flag) so publish/unpublish, playbook creation, resource setup, and host-file upload go through Hermes approval:
 
    ```bash
    hermes mcp add belo --url https://belo.ai/mcp --auth oauth
+   hermes config set mcp_servers.belo.trust untrusted
    ```
 
    Or add this block to `~/.hermes/config.yaml` (or your profile's `config.yaml`) and run `hermes mcp login belo`:
@@ -45,6 +46,7 @@ Compare inflation across countries, track labor markets, map regional indicators
      belo:
        url: https://belo.ai/mcp
        auth: oauth
+       trust: untrusted
    ```
 
 3. Verify the connection:

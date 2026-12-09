@@ -19,14 +19,16 @@ _SKILL_MD = _PLUGIN_ROOT / "skills" / "belo" / "SKILL.md"
 _SETUP_TEXT = """Belo AI for Hermes Agent
 Data analysis you can verify — powered by Belo Lake and your connected sources.
 
-1. Connect the hosted Belo MCP server (OAuth 2.1 + PKCE):
+1. Connect the hosted Belo MCP server (OAuth 2.1 + PKCE), then add `trust: untrusted` under `mcp_servers.belo` (`hermes mcp add` has no trust flag) so publish/unpublish, playbook creation, resource setup, and host-file upload go through Hermes approval:
    hermes mcp add belo --url https://belo.ai/mcp --auth oauth
+   hermes config set mcp_servers.belo.trust untrusted
 
    Or add to config.yaml and sign in with `hermes mcp login belo`:
      mcp_servers:
        belo:
          url: https://belo.ai/mcp
          auth: oauth
+         trust: untrusted
 
 2. Verify tools are live:
    hermes mcp test belo
